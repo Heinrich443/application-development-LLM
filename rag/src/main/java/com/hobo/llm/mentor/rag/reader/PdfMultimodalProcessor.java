@@ -1,5 +1,6 @@
 package com.hobo.llm.mentor.rag.reader;
 
+import com.hobo.llm.mentor.rag.fileserver.MinioService;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.pdfbox.Loader;

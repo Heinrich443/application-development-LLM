@@ -1,8 +1,9 @@
 package com.hobo.llm.mentor.rag.controller;
 
 import com.alibaba.cloud.ai.transformer.splitter.RecursiveCharacterTextSplitter;
-import com.hobo.llm.mentor.rag.cleaner.DocumentCleaner;
 import com.hobo.llm.mentor.rag.reader.DocumentReaderFactory;
+import com.hobo.llm.mentor.rag.reader.PdfMultimodalProcessor;
+import com.hobo.llm.mentor.rag.splitter.ModalTextSplitter;
 import com.hobo.llm.mentor.rag.splitter.OverlapParagraphTextSplitter;
 import org.springframework.ai.document.Document;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -78,6 +79,24 @@ public class RagSplitterController {
             System.out.println("==================");
         }
 
+        return "success";
+    }
+
+    @Autowired
+    private PdfMultimodalProcessor processor;
+
+    @RequestMapping("/multiModal")
+    public String multiModel(String filePath) throws Exception {
+        String result = processor.processPdf(new File(filePath));
+
+        ModalTextSplitter modalTextSplitter = new ModalTextSplitter(300, 20);
+        List<Document> documents = modalTextSplitter.split(new Document(result));
+
+        for (Document document : documents) {
+            System.out.println(document.getText());
+            System.out.println(document.getMetadata());
+            System.out.println("===============");
+        }
         return "success";
     }
 }
