@@ -25,6 +25,7 @@
         <module>mcp/mcp-server-sse-https</module>
         <module>mcp/mcp-client</module>
         <module>rag</module>
+        <module>agent/general-agent</module>
     </modules>
 
     <properties>
